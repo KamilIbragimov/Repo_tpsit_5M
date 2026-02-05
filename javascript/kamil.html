@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <title>Inserisci libro</title>
+
+  <style>
+    input, select {
+      display: block;
+      margin: 10px 0 20px 0;
+      width: 220px;
+      height: 30px;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Inserisci un libro</h1>
+
+  <input type="file" id="fileJson" accept=".json">
+
+  <form id="form1">
+    <input name="nome" type="text" placeholder="Nome" required>
+    <input name="cognome" type="text" placeholder="Cognome" required>
+    <input name="titolo" type="text" placeholder="Titolo" required>
+    <input name="autore" type="text" placeholder="Autore" required>
+    <input name="editrice" type="text" placeholder="Casa editrice" required>
+
+    <select name="genere" required>
+      <option value="">-- Genere --</option>
+      <option value="narrativa">Narrativa</option>
+      <option value="fantasy">Fantasy</option>
+      <option value="giallo">Giallo</option>
+    </select>
+
+    <input type="submit" value="AGGIUNGI E SCARICA JSON">
+  </form>
+
+  <script>
+    let biblioteca = null;
+
+    // 1️⃣ lettura del JSON
+    document.getElementById("fileJson").addEventListener("change", function () {
+      const file = this.files[0];
+      const reader = new FileReader();
+
+      reader.onload = function () {
+        biblioteca = JSON.parse(reader.result);
+        alert("JSON caricato correttamente");
+      };
+
+      reader.readAsText(file);
+    });
+
+    // 2️⃣ aggiunta libro + download finale
+    document.getElementById("form1").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const dati = new FormData(this);
+
+      // se non è stato caricato un JSON, creiamo una biblioteca vuota
+      if (!biblioteca) {
+        biblioteca = { libri: [] };
+      }
+
+      // costruisco l'oggetto libro iterando su tutte le coppie (key, value)
+      const libro = {};
+      for (const [key, value] of dati.entries()) {
+        // aggiungo ogni campo presente nel form all'oggetto libro
+        libro[key] = value;
+      }
+
+      biblioteca.libri.push(libro);
+
+  // 3️⃣ download finale del JSON aggiornato
+  const json = JSON.stringify(biblioteca, null, 2);
+  const blob = new Blob([json], { type: "application/json" });
+
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "libro.json";
+  a.click();
+
+  this.reset();
+    });
+  </script>
+</body>
+</html>

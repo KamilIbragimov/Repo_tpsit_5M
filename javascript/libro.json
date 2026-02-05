@@ -1,0 +1,22 @@
+{
+  "libri": [
+    {
+      "titolo": "Il nome della rosa",
+      "autore": "Umberto Eco",
+      "editrice": "Bompiani",
+      "genere": "giallo"
+    },
+    {
+      "titolo": "Harry Potter e la pietra filosofale",
+      "autore": "J. K. Rowling",
+      "editrice": "Salani",
+      "genere": "fantasy"
+    },
+    {
+      "titolo": "I promessi sposi",
+      "autore": "Alessandro Manzoni",
+      "editrice": "Mondadori",
+      "genere": "narrativa"
+    }
+  ]
+}
