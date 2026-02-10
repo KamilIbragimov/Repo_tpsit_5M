@@ -20,8 +20,7 @@
   <input type="file" id="fileJson" accept=".json">
 
   <form id="form1">
-    <input name="nome" type="text" placeholder="Nome" required>
-    <input name="cognome" type="text" placeholder="Cognome" required>
+   
     <input name="titolo" type="text" placeholder="Titolo" required>
     <input name="autore" type="text" placeholder="Autore" required>
     <input name="editrice" type="text" placeholder="Casa editrice" required>
@@ -43,7 +42,7 @@
     document.getElementById("fileJson").addEventListener("change", function () {
       const file = this.files[0];
       const reader = new FileReader();
-
+        // quando il file è stato letto, lo trasformo in oggetto JS
       reader.onload = function () {
         biblioteca = JSON.parse(reader.result);
         alert("JSON caricato correttamente");
@@ -75,7 +74,7 @@
   // 3️⃣ download finale del JSON aggiornato
   const json = JSON.stringify(biblioteca, null, 2);
   const blob = new Blob([json], { type: "application/json" });
-
+      // creo un link di download e lo clicco automaticamente
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
   a.download = "libro.json";
